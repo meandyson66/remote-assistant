@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>远程助手</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section id="loginView" class="login-view">
+    <form id="loginForm" class="login-card">
+      <h1>远程助手</h1>
+      <p>请输入被控电脑上设置的访问密码。仅可连接你有权使用的设备。</p>
+      <label>
+        访问密码
+        <input id="passwordInput" type="password" autocomplete="current-password" required minlength="6" />
+      </label>
+      <button type="submit">进入</button>
+      <p id="loginError" class="error" hidden></p>
+    </form>
+  </section>
+
+  <section id="consoleView" class="console-view" hidden>
+    <header class="topbar">
+      <div>
+        <strong>远程助手</strong>
+        <span id="statusText">已连接</span>
+      </div>
+      <div class="actions">
+        <button id="cameraButton" type="button">打开摄像头和麦克风</button>
+        <button id="reconnectButton" type="button">重新连接画面</button>
+        <button id="logoutButton" type="button" class="danger">断开</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div class="screen-pane">
+        <div class="pane-title">远程屏幕 <small>画面中的箭头是被控电脑鼠标，点击或点按即可操作</small></div>
+        <div id="screenWrap" class="screen-wrap" tabindex="0">
+          <img id="screenImage" alt="远程屏幕" draggable="false" />
+        </div>
+      </div>
+      <aside id="cameraPane" class="camera-pane" hidden>
+        <div class="pane-title">本机摄像头和麦克风 <small>被控电脑上会同步显示开启提示</small></div>
+        <img id="cameraImage" alt="摄像头画面" />
+        <p id="audioHint" class="audio-hint">声音已接通，如无声音请检查本机扬声器是否静音。</p>
+      </aside>
+    </main>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
